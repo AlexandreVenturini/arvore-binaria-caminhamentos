@@ -5,10 +5,12 @@
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc",
-    "start": "tsc && node dist/main.js"
+    "start": "tsc && node dist/main.js",
+    "interativo": "tsc && node dist/interativo.js"
   },
   "license": "MIT",
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "typescript": "^5.6.0"
   }
 }

@@ -66,14 +66,14 @@ export class BinarySearchTree<T extends IComparable> {
             if (node.left == null) {
                 node.left = new BinaryTreeNode(newElement);
             } else {
-                this.insertNode(node.left, newElement);
+                return this.insertNode(node.left, newElement);
             }
         } else {
             if (comparation != 0) {
                 if (node.right == null) {
                     node.right = new BinaryTreeNode(newElement);
                 } else {
-                    this.insertNode(node.right, newElement);
+                    return this.insertNode(node.right, newElement);
                 }
             } else {
                 console.log("Elemento já existe na árvore.");
@@ -124,5 +124,29 @@ export class BinarySearchTree<T extends IComparable> {
             this.postOrderTraverseNode(node.right, callback);
             callback(node.element);
         }
+    }
+
+    public toString(): string {
+        if (this._root == null) {
+            return "(árvore vazia)";
+        }
+        const lines: string[] = [this._root.element.toString()];
+        this.drawChildren(this._root, "", lines);
+        return lines.join("\n");
+    }
+
+    private drawChildren(node: BinaryTreeNode<T>, prefix: string, lines: string[]): void {
+        const children: { side: string; node: BinaryTreeNode<T> }[] = [];
+        if (node.left != null) {
+            children.push({ side: "E", node: node.left });
+        }
+        if (node.right != null) {
+            children.push({ side: "D", node: node.right });
+        }
+        children.forEach((child, i) => {
+            const isLast = i == children.length - 1;
+            lines.push(`${prefix}${isLast ? "└─" : "├─"} ${child.side}: ${child.node.element.toString()}`);
+            this.drawChildren(child.node, prefix + (isLast ? "   " : "│  "), lines);
+        });
     }
 }

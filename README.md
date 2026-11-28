@@ -15,6 +15,13 @@ npm install
 npm start
 ```
 
+Para o modo interativo, em que é possível inserir valores, visualizar a árvore
+e acompanhar cada caminhamento passo a passo:
+
+```bash
+npm run interativo
+```
+
 ## Estrutura
 
 ```
@@ -22,5 +29,6 @@ src/
 ├── IComparable.ts       # interface de comparação entre elementos
 ├── BinarySearchTree.ts  # BinaryTreeNode e BinarySearchTree
 ├── NumberElement.ts     # elemento numérico que implementa IComparable
-└── main.ts              # aplicação de demonstração
+├── main.ts              # aplicação de demonstração
+└── interativo.ts        # menu interativo no terminal
 ```
