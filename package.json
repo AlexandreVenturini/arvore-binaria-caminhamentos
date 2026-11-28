@@ -1,0 +1,14 @@
+{
+  "name": "arvore-binaria-caminhamentos",
+  "version": "1.0.0",
+  "description": "Grupo 1 - Caminhamentos Em-ordem e Pós-ordem em Árvore Binária de Pesquisa (TypeScript)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/main.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
