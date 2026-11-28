@@ -15,3 +15,7 @@ console.log("Busca pelo 99:", arvore.search(new NumberElement(99))?.toString() ?
 const emOrdem: string[] = [];
 arvore.inOrderTraverse(elemento => emOrdem.push(elemento.toString()));
 console.log("Em-ordem:", emOrdem.join(" "));
+
+const posOrdem: string[] = [];
+arvore.postOrderTraverse(elemento => posOrdem.push(elemento.toString()));
+console.log("Pós-ordem:", posOrdem.join(" "));
