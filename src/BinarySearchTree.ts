@@ -101,4 +101,16 @@ export class BinarySearchTree<T extends IComparable> {
             }
         }
     }
+
+    public inOrderTraverse(callback: (element: T) => void): void {
+        this.inOrderTraverseNode(this._root, callback);
+    }
+
+    private inOrderTraverseNode(node: BinaryTreeNode<T> | null, callback: (element: T) => void): void {
+        if (node != null) {
+            this.inOrderTraverseNode(node.left, callback);
+            callback(node.element);
+            this.inOrderTraverseNode(node.right, callback);
+        }
+    }
 }

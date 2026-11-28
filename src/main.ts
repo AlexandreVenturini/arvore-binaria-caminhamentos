@@ -11,3 +11,7 @@ for (const v of valores) {
 console.log("Raiz da árvore:", arvore.root?.toString());
 console.log("Busca pelo 14:", arvore.search(new NumberElement(14))?.toString() ?? "não encontrado");
 console.log("Busca pelo 99:", arvore.search(new NumberElement(99))?.toString() ?? "não encontrado");
+
+const emOrdem: string[] = [];
+arvore.inOrderTraverse(elemento => emOrdem.push(elemento.toString()));
+console.log("Em-ordem:", emOrdem.join(" "));
