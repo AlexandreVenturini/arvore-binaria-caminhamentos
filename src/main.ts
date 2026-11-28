@@ -1,7 +1,6 @@
 import { BinarySearchTree } from "./BinarySearchTree";
 import { NumberElement } from "./NumberElement";
 
-// Mesma árvore das figuras da atividade
 const valores = [11, 7, 15, 5, 9, 13, 20, 3, 6, 8, 10, 12, 14, 18, 25];
 
 const arvore = new BinarySearchTree<NumberElement>();

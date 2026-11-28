@@ -62,20 +62,20 @@ export class BinarySearchTree<T extends IComparable> {
 
     private insertNode(node: BinaryTreeNode<T>, newElement: T): boolean {
         let comparation: number = node.element.compareTo(newElement);
-        if (comparation > 0) { //Caso newElement < node.element
+        if (comparation > 0) {
             if (node.left == null) {
                 node.left = new BinaryTreeNode(newElement);
             } else {
                 this.insertNode(node.left, newElement);
             }
-        } else { //Caso newElement > node.element
+        } else {
             if (comparation != 0) {
                 if (node.right == null) {
                     node.right = new BinaryTreeNode(newElement);
                 } else {
                     this.insertNode(node.right, newElement);
                 }
-            } else { //Caso newElement == node.element
+            } else {
                 console.log("Elemento já existe na árvore.");
                 return false;
             }
@@ -92,11 +92,11 @@ export class BinarySearchTree<T extends IComparable> {
             return null;
         } else{
             let comparation: number = node.element.compareTo(searchedElement);
-            if (comparation == 0) { //Caso searchedElement == node.element
+            if (comparation == 0) {
                 return node.element;
-            } else if (comparation > 0) { //Caso searchedElement < node.element
+            } else if (comparation > 0) {
                 return this.searchNode(node.left, searchedElement);
-            } else { //Caso element > node.element
+            } else {
                 return this.searchNode(node.right, searchedElement);
             }
         }
